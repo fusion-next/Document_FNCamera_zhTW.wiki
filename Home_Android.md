@@ -72,12 +72,12 @@
 
 <a name="Environment-API_KEY"></a>
 ## 1.1 - 設置API_KEY
-請再 AndroidManifest.xml 內新增對應 API_KEY，每個packageName 會有各自的 API_KEY
+請再 AndroidManifest.xml 內新增對應 API_KEY，每個 packageName 會有各自的 API_KEY
 
-| meta-data | Description                |
+| meta-data |        Description         |
 | --------- | -------------------------- |
 | name      | com.fusionnext.sdk.API_KEY |
-| value     | 32位字串                    |
+| value     | 32位字串                   |
 
 **範例：**
 
@@ -116,8 +116,8 @@
 public static void init(Application application);
 ```
 
-| Param       | Description                                 |
-| ----------- | ------------------------------------------- |
+|    Param    |                            Description                            |
+| ----------- | ----------------------------------------------------------------- |
 | application | 被 AndroidManifest.xml ```android:name=``` 設置指定的 Application |
 
 **範例：**
@@ -174,9 +174,9 @@ new Thread(new Runnable() {
 public void setCustomTimeout(int customTimeout);
 ```
 
-| Param         | Description | Unit    |
-| ------------- | ----------- | ------- |
-| customTimeout | 預設timeout  | 毫秒(ms) |
+|     Param     | Description |   Unit   |
+| ------------- | ----------- | -------- |
+| customTimeout | 預設timeout | 毫秒(ms) |
 
 <a name="FNRemoteCamera-setRemoteCameraListener"></a>
 ## 2.2 - setRemoteCameraListener
@@ -187,8 +187,8 @@ public void setCustomTimeout(int customTimeout);
 public void setRemoteCameraListener(OnRemoteCameraListener listener);
 ```
 
-| Param    | Description                      |
-| -------- | -------------------------------- |
+|  Param   |                       Description                        |
+| -------- | -------------------------------------------------------- |
 | listener | 實例化 [OnRemoteCameraListener](#OnRemoteCameraListener) |
 
 <a name="FNRemoteCamera-isCommandReady"></a>
@@ -212,40 +212,40 @@ public HashMap<String, Object> connect(String ip, byte[] secret, boolean isLiveM
 public HashMap<String, Object> connect(String ip, byte[] secret, boolean isLiveMode, int timeout);
 ```
 
-| Param      | Description                           | Unit    |
-| ---------- | ------------------------------------- | ------- |
-| ip         | 相機ip                                 |         |
-| secret     | 加密連線資訊，預設為null                 |         |
-| isLiveMode | 是否開啟LiveStreaming功能，預設為true    |         |
+|   Param    |                               Description                               |   Unit   |
+| ---------- | ----------------------------------------------------------------------- | -------- |
+| ip         | 相機ip                                                                  |          |
+| secret     | 加密連線資訊，預設為null                                                |          |
+| isLiveMode | 是否開啟LiveStreaming功能，預設為true                                   |          |
 | timeout    | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)         | Value Type | Description       | Note       |
-| -------------------- | ---------- | ----------------- | ---------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey)   | int        | [ErrorCode](#FNConstants-ErrorCode)     |            |
-| platform             | String     | 相機平台           |            |
-| chip                 | String     | Chip              |            |
-| api_ver              | String     | API版本號          |            |
-| fw_ver               | String     | FW版本號           |            |
-| model                | String     | Model             |            |
-| brand                | String     | Brand             |            |
-| root_path            | String     | 檔案根目錄          | (Optional) |
-| sdk_ver              | String     | FNCamera SDK版本號 |            |
-| ...                  | Object     | 其他連線資訊        | (Optional) |
-| [KEY_SETTINGINFOS](#FNConstants-GeneralKey) | ArrayList  | [初始化設定選單](#FNRemoteCamera-connect-SettingInfos)  |            |
+|                 Key (String)                | Value Type |                      Description                       |    Note    |
+| ------------------------------------------- | ---------- | ------------------------------------------------------ | ---------- |
+| [KEY_ERROR_CODE](#FNConstants-GeneralKey)   | int        | [ErrorCode](#FNConstants-ErrorCode)                    |            |
+| platform                                    | String     | 相機平台                                               |            |
+| chip                                        | String     | Chip                                                   |            |
+| api_ver                                     | String     | API版本號                                              |            |
+| fw_ver                                      | String     | FW版本號                                               |            |
+| model                                       | String     | Model                                                  |            |
+| brand                                       | String     | Brand                                                  |            |
+| root_path                                   | String     | 檔案根目錄                                             | (Optional) |
+| sdk_ver                                     | String     | FNCamera SDK版本號                                     |            |
+| ...                                         | Object     | 其他連線資訊                                           | (Optional) |
+| [KEY_SETTINGINFOS](#FNConstants-GeneralKey) | ArrayList  | [初始化設定選單](#FNRemoteCamera-connect-SettingInfos) |            |
 
 <a name="FNRemoteCamera-connect-SettingInfos"></a>
 **初始化設定選單 (ArrayList<HashMap<String, Object\>\>)**
 
-| Key (String)                 | Value Type | Description                   | Note       |
-| ---------------------------- | ---------- | ----------------------------- | ---------- |
-| [KEY_TYPE](#FNConstants-GeneralKey)                 | String     | 設置名稱                       |            |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)            | String     | 當前設定值                      |            |
-| [KEY_OPTIONS](#FNConstants-GeneralKey)              | String     | 設置選項 [(備註2.4.1)](#FNRemoteCamera-connect-Note2.4.1)        |            |
-| [KEY_PERMISSION](#FNConstants-GeneralKey)           | String     | 設置權限 [(備註2.4.2)](#FNRemoteCamera-connect-Note2.4.2)        | (Optional) |
+|                     Key (String)                    | Value Type |                            Description                            |    Note    |
+| --------------------------------------------------- | ---------- | ----------------------------------------------------------------- | ---------- |
+| [KEY_TYPE](#FNConstants-GeneralKey)                 | String     | 設置名稱                                                          |            |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)            | String     | 當前設定值                                                        |            |
+| [KEY_OPTIONS](#FNConstants-GeneralKey)              | String     | 設置選項 [(備註2.4.1)](#FNRemoteCamera-connect-Note2.4.1)         |            |
+| [KEY_PERMISSION](#FNConstants-GeneralKey)           | String     | 設置權限 [(備註2.4.2)](#FNRemoteCamera-connect-Note2.4.2)         | (Optional) |
 | [KEY_LIMIT_LENGTH](#FNConstants-GeneralKey)         | String     | 字元長度限制 [(備註2.4.3)](#FNRemoteCamera-connect-Note2.4.3)     | (Optional) |
-| [KEY_LIMIT_CHARACTER](#FNConstants-GeneralKey)      | String     | 字元限制 [(備註2.4.4)](#FNRemoteCamera-connect-Note2.4.4)        | (Optional) |
+| [KEY_LIMIT_CHARACTER](#FNConstants-GeneralKey)      | String     | 字元限制 [(備註2.4.4)](#FNRemoteCamera-connect-Note2.4.4)         | (Optional) |
 | [KEY_ALLOW_EMPTY_PASSWORD](#FNConstants-GeneralKey) | Boolean    | 允許密碼為空字串 [(備註2.4.5)](#FNRemoteCamera-connect-Note2.4.5) | (Optional) |
 
 <a name="FNRemoteCamera-connect-Note2.4.1"></a>
@@ -343,14 +343,14 @@ public HashMap<String, Object> disconnect();
 public HashMap<String, Object> disconnect(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
+|                Key (String)               | Value Type |             Description             |
+| ----------------------------------------- | ---------- | ----------------------------------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
 
 **範例：**
@@ -374,18 +374,18 @@ public HashMap<String, Object> sendCommand(String command);
 public HashMap<String, Object> sendCommand(String command, int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
-| command | 客製化命令                              |         |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
+| command | 客製化命令                                                              |          |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description    | Note       |
-| ------------------ | ---------- | -------------- | ---------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)  |            |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 命令回傳原始內容 | (Optional) |
-| ...                | Object     |                | (Optional) |
+|                Key (String)               | Value Type |             Description             |    Note    |
+| ----------------------------------------- | ---------- | ----------------------------------- | ---------- |
+| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |            |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 命令回傳原始內容                    | (Optional) |
+| ...                                       | Object     |                                     | (Optional) |
 
 **範例：**
 
@@ -425,16 +425,16 @@ public HashMap<String, Object> getLivePath();
 public HashMap<String, Object> getLivePath(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
+|                Key (String)               | Value Type |             Description             |
+| ----------------------------------------- | ---------- | ----------------------------------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 串流路徑       |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 串流路徑                            |
 
 **範例：**
 
@@ -461,24 +461,24 @@ public HashMap<String, Object> getLivePaths();
 public HashMap<String, Object> getLivePaths(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description    |
-| ------------------ | ---------- | -------------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)  |
+|                Key (String)               | Value Type |                      Description                       |
+| ----------------------------------------- | ---------- | ------------------------------------------------------ |
+| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)                    |
 | [KEY_PARAMETER](#FNConstants-GeneralKey)  | ArrayList  | [串流資訊清單](#FNRemoteCamera-getLivePaths-LivePaths) |
 
 <a name="FNRemoteCamera-getLivePaths-LivePaths"></a>
 **串流資訊清單 (ArrayList<HashMap<String, String\>\>)**
 
-| Key (String)        | Value Type | Description |
-| ------------------- | ---------- | ----------- |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)   | String     | 串流路徑     |
-| [KEY_DESCRIPTION](#FNConstants-GeneralKey) | String     | 串流描述     |
+|                Key (String)                | Value Type | Description |
+| ------------------------------------------ | ---------- | ----------- |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)   | String     | 串流路徑    |
+| [KEY_DESCRIPTION](#FNConstants-GeneralKey) | String     | 串流描述    |
 
 **範例：**
 
@@ -512,14 +512,14 @@ public HashMap<String, Object> startRecord();
 public HashMap<String, Object> startRecord(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
+|                Key (String)               | Value Type |             Description             |
+| ----------------------------------------- | ---------- | ----------------------------------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
 
 **範例：**
@@ -543,16 +543,16 @@ public HashMap<String, Object> stopRecord();
 public HashMap<String, Object> stopRecord(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   | Note       |
-| ------------------ | ---------- | ------------- | ---------- |
+|                Key (String)               | Value Type |             Description             |    Note    |
+| ----------------------------------------- | ---------- | ----------------------------------- | ---------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |            |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 影片路徑       | (Optional) |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 影片路徑                            | (Optional) |
 
 **範例：**
 
@@ -576,16 +576,16 @@ public HashMap<String, Object> getRecordTime();
 public HashMap<String, Object> getRecordTime(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   | Unit  |
-| ------------------ | ---------- | ------------- | ----- |
+|                Key (String)               | Value Type |             Description             |  Unit |
+| ----------------------------------------- | ---------- | ----------------------------------- | ----- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |       |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 當前錄影秒數    | 秒(s) |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 當前錄影秒數                        | 秒(s) |
 
 **範例：**
 
@@ -609,16 +609,16 @@ public HashMap<String, Object> takePhoto();
 public HashMap<String, Object> takePhoto(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   | Note       |
-| ------------------ | ---------- | ------------- | ---------- |
+|                Key (String)               | Value Type |             Description             |    Note    |
+| ----------------------------------------- | ---------- | ----------------------------------- | ---------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |            |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 相片路徑       | (Optional) |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 相片路徑                            | (Optional) |
 
 **範例：**
 
@@ -642,16 +642,16 @@ public HashMap<String, Object> takePhoto();
 public HashMap<String, Object> takePhoto(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   | Note       |
-| ------------------ | ---------- | ------------- | ---------- |
+|                Key (String)               | Value Type |             Description             |    Note    |
+| ----------------------------------------- | ---------- | ----------------------------------- | ---------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |            |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 相片路徑       | (Optional) |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 相片路徑                            | (Optional) |
 
 **範例：**
 
@@ -675,32 +675,32 @@ public HashMap<String, Object> getFileList(String srcPath);
 public HashMap<String, Object> getFileList(String srcPath, int timeout);
 ```
 
-| Param   | Description                             | Unit    |
-| ------- | ---------------------------------- ---- | ------- |
-| srcPath | 相機資料夾路徑，根目錄可由 [connect](#FNRemoteCamera-connect) 取得 |         |
-| timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants)   | 毫秒(ms) |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
+| srcPath | 相機資料夾路徑，根目錄可由 [connect](#FNRemoteCamera-connect) 取得      |          |
+| timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | ArrayList  | [檔案清單](#FNRemoteCamera-getFileList-FileList)   |
+|                Key (String)               | Value Type |                   Description                    |
+| ----------------------------------------- | ---------- | ------------------------------------------------ |
+| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)              |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | ArrayList  | [檔案清單](#FNRemoteCamera-getFileList-FileList) |
 
 <a name="FNRemoteCamera-getFileList-FileList"></a>
 **檔案清單 (ArrayList<HashMap<String, String\>\>)**
 
-| Key (String)              | Value Type | Description              | Unit                | Note       |
-| ------------------------- | ---------- | ------------------------ | ------------------- | ---------- |
-| [VALUE_FILE_NAME](#FNConstants-GeneralValue)       | String     | 檔案名稱                  |                     |            |
-| [VALUE_FILE_PATH](#FNConstants-GeneralValue)       | String     | 檔案路徑                  |                     |            |
-| [VALUE_FILE_DATE](#FNConstants-GeneralValue)       | String     | 檔案日期                  | yyyy-MM-dd HH:mm:ss |            |
-| [VALUE_FILE_SIZE](#FNConstants-GeneralValue)       | String     | 檔案大小                  | bytes               |            |
-| [VALUE_FILE_RESOLUTION](#FNConstants-GeneralValue) | String     | 檔案解析度                |                     | (Optional) |
-| [VALUE_FILE_DURATION](#FNConstants-GeneralValue)   | String     | 影片長度                  | 秒(s)               | (Optional) |
-| [VALUE_FILE_FPS](#FNConstants-GeneralValue)        | String     | 影片FPS                  |                     | (Optional) |
+|                    Key (String)                    | Value Type |                           Description                           |         Unit        |    Note    |
+| -------------------------------------------------- | ---------- | --------------------------------------------------------------- | ------------------- | ---------- |
+| [VALUE_FILE_NAME](#FNConstants-GeneralValue)       | String     | 檔案名稱                                                        |                     |            |
+| [VALUE_FILE_PATH](#FNConstants-GeneralValue)       | String     | 檔案路徑                                                        |                     |            |
+| [VALUE_FILE_DATE](#FNConstants-GeneralValue)       | String     | 檔案日期                                                        | yyyy-MM-dd HH:mm:ss |            |
+| [VALUE_FILE_SIZE](#FNConstants-GeneralValue)       | String     | 檔案大小                                                        | bytes               |            |
+| [VALUE_FILE_RESOLUTION](#FNConstants-GeneralValue) | String     | 檔案解析度                                                      |                     | (Optional) |
+| [VALUE_FILE_DURATION](#FNConstants-GeneralValue)   | String     | 影片長度                                                        | 秒(s)               | (Optional) |
+| [VALUE_FILE_FPS](#FNConstants-GeneralValue)        | String     | 影片FPS                                                         |                     | (Optional) |
 | [VALUE_FILE_PERMISSION](#FNConstants-GeneralValue) | String     | 檔案權限 [(備註2.14.1)](#FNRemoteCamera-getFileList-Note2.14.1) |                     | (Optional) |
-| ...                       | String     | 其他檔案資訊              |                     | (Optional) |
+| ...                                                | String     | 其他檔案資訊                                                    |                     | (Optional) |
 
 <a name="FNRemoteCamera-getFileList-Note2.14.1"></a>
 **備註2.14.1:** &ensp;[VALUE_PERMISSION_READONLY](#FNConstants-GeneralValue)
@@ -755,14 +755,14 @@ public HashMap<String, Object> sessionHolder();
 public HashMap<String, Object> sessionHolder(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
+|                Key (String)               | Value Type |             Description             |
+| ----------------------------------------- | ---------- | ----------------------------------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
 
 **範例：**
@@ -786,16 +786,16 @@ public HashMap<String, Object> getSettingsList();
 public HashMap<String, Object> getSettingsList(int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
+|                Key (String)               | Value Type |             Description             |
+| ----------------------------------------- | ---------- | ----------------------------------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
-| ...                | String     | 此設定當前參數  |
+| ...                                       | String     | 此設定當前參數                      |
 
 **範例：**
 
@@ -825,18 +825,18 @@ public HashMap<String, Object> getSetting(String type);
 public HashMap<String, Object> getSetting(String type, int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
-| type    | 相機設定                               |         |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
+| type    | 相機設定                                                                |          |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
+|                Key (String)               | Value Type |             Description             |
+| ----------------------------------------- | ---------- | ----------------------------------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
-| [KEY_TYPE](#FNConstants-GeneralKey)       | String     | 相機設定       |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 此設定當前參數  |
+| [KEY_TYPE](#FNConstants-GeneralKey)       | String     | 相機設定                            |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 此設定當前參數                      |
 
 **範例：**
 
@@ -861,21 +861,21 @@ public HashMap<String, Object> getSettingOptions(String type);
 public HashMap<String, Object> getSettingOptions(String type, int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
-| type    | 相機設定                               |         |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
+| type    | 相機設定                                                                |          |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)                 | Value Type | Description                    | Note       |
-| ---------------------------- | ---------- | ------------------------------ | ---------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey)           | int        | [ErrorCode](#FNConstants-ErrorCode)                  |            |
-| [KEY_TYPE](#FNConstants-GeneralKey)                 | String     | 相機設定                        |            |
+|                     Key (String)                    | Value Type |                             Description                             |    Note    |
+| --------------------------------------------------- | ---------- | ------------------------------------------------------------------- | ---------- |
+| [KEY_ERROR_CODE](#FNConstants-GeneralKey)           | int        | [ErrorCode](#FNConstants-ErrorCode)                                 |            |
+| [KEY_TYPE](#FNConstants-GeneralKey)                 | String     | 相機設定                                                            |            |
 | [KEY_PARAMETER](#FNConstants-GeneralKey)            | String     | 此設定當前參數 [(備註2.18.1)](#FNRemoteCamera-connect-Note2.18.1)   |            |
-| [KEY_PERMISSION](#FNConstants-GeneralKey)           | String     | 設置權限 [(備註2.18.2)](#FNRemoteCamera-connect-Note2.18.2)        | (Optional) |
-| [KEY_LIMIT_LENGTH](#FNConstants-GeneralKey)         | String     | 字元長度限制 [(備註2.18.3)](#FNRemoteCamera-connect-Note2.18.3)    | (Optional) |
-| [KEY_LIMIT_CHARACTER](#FNConstants-GeneralKey)      | String     | 字元限制 [(備註2.18.4)](#FNRemoteCamera-connect-Note2.18.4)        | (Optional) |
+| [KEY_PERMISSION](#FNConstants-GeneralKey)           | String     | 設置權限 [(備註2.18.2)](#FNRemoteCamera-connect-Note2.18.2)         | (Optional) |
+| [KEY_LIMIT_LENGTH](#FNConstants-GeneralKey)         | String     | 字元長度限制 [(備註2.18.3)](#FNRemoteCamera-connect-Note2.18.3)     | (Optional) |
+| [KEY_LIMIT_CHARACTER](#FNConstants-GeneralKey)      | String     | 字元限制 [(備註2.18.4)](#FNRemoteCamera-connect-Note2.18.4)         | (Optional) |
 | [KEY_ALLOW_EMPTY_PASSWORD](#FNConstants-GeneralKey) | Boolean    | 允許密碼為空字串 [(備註2.18.5)](#FNRemoteCamera-connect-Note2.18.5) | (Optional) |
 
 <a name="FNRemoteCamera-connect-Note2.18.1"></a>
@@ -922,31 +922,31 @@ public HashMap<String, Object> setSetting(String type, String param, boolean res
 public HashMap<String, Object> setSetting(String type, String param, boolean resetLive, int timeout);
 ```
 
-| Param     | Description                           | Unit    |
-| --------- | ------------------------------------- | ------- |
-| type      | 相機設定                               |         |
-| param     | 設定參數                               |         |
-| resetLive | 是否重啟LiveStreaming，預設為true       |         |
+|   Param   |                               Description                               |   Unit   |
+| --------- | ----------------------------------------------------------------------- | -------- |
+| type      | 相機設定                                                                |          |
+| param     | 設定參數                                                                |          |
+| resetLive | 是否重啟LiveStreaming，預設為true                                       |          |
 | timeout   | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description    | Note       |
-| ------------------ | ---------- | -------------- | ---------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)  |            |
-| [KEY_TYPE](#FNConstants-GeneralKey)       | String     | 相機設定        |            |
+| Key (String)                              | Value Type | Description                                    | Note       |
+| ----------------------------------------- | ---------- | ---------------------------------------------- | ---------- |
+| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)            |            |
+| [KEY_TYPE](#FNConstants-GeneralKey)       | String     | 相機設定                                        |            |
 | [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | [特殊設定狀態](#FNRemoteCamera-setSetting-param) | (Optional) |
 
 <a name="FNRemoteCamera-setSetting-param"></a>
 **特殊設定狀態 (String)**
 
-| KEY_PARAMETER                             | Description           |
-| ----------------------------------------- | --------------------- |
-| [PARAM_COMPLETE](#FNConstants-GeneralParameter)                        | 立刻生效               |
+|                             KEY_PARAMETER                              |       Description        |
+| ---------------------------------------------------------------------- | ------------------------ |
+| [PARAM_COMPLETE](#FNConstants-GeneralParameter)                        | 立刻生效                 |
 | [PARAM_RESET_IMMEDIATE](#FNConstants-GeneralParameter)                 | 立刻生效並且相機立即斷線 |
-| [PARAM_RESET_AFTER_DISCONNECT](#FNConstants-GeneralParameter)          | 相機斷線後生效          |
-| [PARAM_RESET_AFTER_CAMERA_WIFI_RESTART](#FNConstants-GeneralParameter) | WiFi重啟後生效         |
-| [PARAM_RESET_AFTER_CAMERA_RESTART](#FNConstants-GeneralParameter)      | 相機重啟後生效          |
+| [PARAM_RESET_AFTER_DISCONNECT](#FNConstants-GeneralParameter)          | 相機斷線後生效           |
+| [PARAM_RESET_AFTER_CAMERA_WIFI_RESTART](#FNConstants-GeneralParameter) | WiFi重啟後生效           |
+| [PARAM_RESET_AFTER_CAMERA_RESTART](#FNConstants-GeneralParameter)      | 相機重啟後生效           |
 
 **範例：**
 
@@ -971,15 +971,15 @@ public HashMap<String, Object> deleteFile(String srcPath);
 public HashMap<String, Object> deleteFile(String srcPath, int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
-| srcPath | 指定檔案路徑                            | 毫秒(ms) |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
+| srcPath | 指定檔案路徑                                                            | 毫秒(ms) |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
+|                Key (String)               | Value Type |             Description             |
+| ----------------------------------------- | ---------- | ----------------------------------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
 
 **範例：**
@@ -1006,18 +1006,18 @@ public HashMap<String, Object> getStreamingPath(String srcPath, String protocol)
 public HashMap<String, Object> getStreamingPath(String srcPath, String protocol, int timeout);
 ```
 
-| Param    | Description                           | Unit    |
-| -------- | ------------------------------------- | ------- |
-| srcPath  | 指定檔案路徑                            |         |
-| protocol | 指定串流格式，null為不指定               |         |
+|  Param   |                               Description                               |   Unit   |
+| -------- | ----------------------------------------------------------------------- | -------- |
+| srcPath  | 指定檔案路徑                                                            |          |
+| protocol | 指定串流格式，null為不指定                                              |          |
 | timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)       | Value Type | Description   |
-| ------------------ | ---------- | ------------- |
+|                Key (String)               | Value Type |             Description             |
+| ----------------------------------------- | ---------- | ----------------------------------- |
 | [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode) |
-| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 檔案串流路徑    |
+| [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | 檔案串流路徑                        |
 
 **範例：**
 
@@ -1046,15 +1046,15 @@ public void downloadFile(Object userInfo, File destFile, String srcPath, boolean
 public void downloadFile(Object userInfo, File destFile, String srcPath, boolean top, int priority, boolean append, int timeout);
 ```
 
-| Param    | Description                           | Unit    |
-| -------- | ------------------------------------- | ------- |
-| userInfo | 任意夾帶資訊，[onFileTransfer](#OnRemoteCameraListener-onFileTransfer) 會回傳  |         |
-| destFile | 本地目標檔案                            |         |
-| srcPath  | 遠端來源路徑                            |         |
-| top      | 是否由下載清單上方插入                   |         |
-| priority | 優先級，數字越小越先                     |         |
-| append   | 是否續傳，相機決定是否支援                |         |
-| timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
+|  Param   |                                  Description                                  |   Unit   |
+| -------- | ----------------------------------------------------------------------------- | -------- |
+| userInfo | 任意夾帶資訊，[onFileTransfer](#OnRemoteCameraListener-onFileTransfer) 會回傳 |          |
+| destFile | 本地目標檔案                                                                  |          |
+| srcPath  | 遠端來源路徑                                                                  |          |
+| top      | 是否由下載清單上方插入                                                        |          |
+| priority | 優先級，數字越小越先                                                          |          |
+| append   | 是否續傳，相機決定是否支援                                                    |          |
+| timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants)       | 毫秒(ms) |
 
 **範例：**
 
@@ -1087,10 +1087,10 @@ public void stopDownloadFile(String srcPath, boolean deleteCache);
 public void stopDownloadFile(String srcPath, boolean deleteCache, int timeout);
 ```
 
-| Param       | Description                           | Unit    |
-| ----------- | ------------------------------------- | ------- |
-| srcPath     | 遠端來源路徑                            |         |
-| deleteCache | 是否清除尚未完成下載殘暫存                |         |
+|    Param    |                               Description                               |   Unit   |
+| ----------- | ----------------------------------------------------------------------- | -------- |
+| srcPath     | 遠端來源路徑                                                            |          |
+| deleteCache | 是否清除尚未完成下載殘暫存                                              |          |
 | timeout     | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **範例 (停止指定檔案)：**
@@ -1122,14 +1122,14 @@ public void downloadThumb(Object userInfo, File destFile, String srcPath, boolea
 public void downloadThumb(Object userInfo, File destFile, String srcPath, boolean top, int priority, int timeout);
 ```
 
-| Param    | Description                           | Unit    |
-| -------- | ------------------------------------- | ------- |
-| userInfo | 任意夾帶資訊，[onThumbTransfer](#OnRemoteCameraListener-onThumbTransfer) 會回傳 |         |
-| destFile | 本地目標縮圖檔案                         |         |
-| srcPath  | 遠端來源路徑                            |         |
-| top      | 是否由下載清單上方插入                   |         |
-| priority | 優先級，數字越小越先                     |         |
-| timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
+|  Param   |                                   Description                                   |   Unit   |
+| -------- | ------------------------------------------------------------------------------- | -------- |
+| userInfo | 任意夾帶資訊，[onThumbTransfer](#OnRemoteCameraListener-onThumbTransfer) 會回傳 |          |
+| destFile | 本地目標縮圖檔案                                                                |          |
+| srcPath  | 遠端來源路徑                                                                    |          |
+| top      | 是否由下載清單上方插入                                                          |          |
+| priority | 優先級，數字越小越先                                                            |          |
+| timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants)         | 毫秒(ms) |
 
 **範例：**
 
@@ -1162,9 +1162,9 @@ public void stopDownloadThumb(String srcPath);
 public void stopDownloadThumb(String srcPath, int timeout);
 ```
 
-| Param   | Description                           | Unit    |
-| ------- | ------------------------------------- | ------- |
-| srcPath | 遠端來源路徑                            |         |
+|  Param  |                               Description                               |   Unit   |
+| ------- | ----------------------------------------------------------------------- | -------- |
+| srcPath | 遠端來源路徑                                                            |          |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **範例 (停止指定檔案)：**
@@ -1196,14 +1196,14 @@ public void uploadFile(Object userInfo, File srcFile, String destPath, boolean t
 public void uploadFile(Object userInfo, File srcFile, String destPath, boolean top, int priority, int timeout);
 ```
 
-| Param    | Description                           | Unit    |
-| -------- | ------------------------------------- | ------- |
-| userInfo | 任意夾帶資訊，[onFileTransfer](#OnRemoteCameraListener-onFileTransfer) 會回傳  |         |
-| srcFile  | 本地來源檔案                            |         |
-| destPath | 遠端目標路徑                            |         |
-| top      | 是否由下載清單上方插入                   |         |
-| priority | 優先級，數字越小越先                     |         |
-| timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
+|  Param   |                                  Description                                  |   Unit   |
+| -------- | ----------------------------------------------------------------------------- | -------- |
+| userInfo | 任意夾帶資訊，[onFileTransfer](#OnRemoteCameraListener-onFileTransfer) 會回傳 |          |
+| srcFile  | 本地來源檔案                                                                  |          |
+| destPath | 遠端目標路徑                                                                  |          |
+| top      | 是否由下載清單上方插入                                                        |          |
+| priority | 優先級，數字越小越先                                                          |          |
+| timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants)       | 毫秒(ms) |
 
 **範例：**
 
@@ -1236,9 +1236,9 @@ public void stopUploadFile(String destPath);
 public void stopUploadFile(String destPath, int timeout);
 ```
 
-| Param    | Description                           | Unit    |
-| -------- | ------------------------------------- | ------- |
-| destPath | 本地來源路徑                            |         |
+|  Param   |                               Description                               |   Unit   |
+| -------- | ----------------------------------------------------------------------- | -------- |
+| destPath | 本地來源路徑                                                            |          |
 | timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
 **範例 (停止指定檔案)：**
@@ -1264,9 +1264,9 @@ stopUploadFile(null);
 public void actionComplete(int notification);
 ```
 
-| Param        | Description |
+|    Param     | Description |
 | ------------ | ----------- |
-| notification | 通知ID       |
+| notification | 通知ID      |
 
 **範例：**
 
@@ -1291,13 +1291,13 @@ public String typeOut(String type);
 
 | Param | Description |
 | ----- | ----------- |
-| type  | 相機設定     |
+| type  | 相機設定    |
 
 **命令回傳 (String)**
 
-| typeOut (String) | Description   |
-| ---------------- | ------------- |
-| ...              | 轉換後設定字串  |
+| typeOut (String) |  Description   |
+| ---------------- | -------------- |
+| ...              | 轉換後設定字串 |
 
 **範例：**
 
@@ -1319,15 +1319,15 @@ typeOut: "status"
 public String paramOut(String type, String param);
 ```
 
-| Param | Description |
-| ----- | ----------- |
+| Param | Description  |
+| ----- | ------------ |
 | type  | 相機設定     |
-| param | 相機設定參數  |
+| param | 相機設定參數 |
 
 **命令回傳 (String)**
 
-| paramOut (String) | Description     |
-| ----------------- | --------------- |
+| paramOut (String) |    Description     |
+| ----------------- | ------------------ |
 | ...               | 轉換後設定參數字串 |
 
 **範例：**
@@ -1351,10 +1351,10 @@ paramOut: "3 min"
 void onNotification(int id, HashMap<String, Object> otherInfo);
 ```
 
-| Param     | Description        | Note       |
-| --------- | ------------------ | ---------- |
+|   Param   |                  Description                  |    Note    |
+| --------- | --------------------------------------------- | ---------- |
 | id        | [NotificationID](#FNConstants-NotificationID) |            |
-| otherInfo | 其他自定義參數       | (Optional) |
+| otherInfo | 其他自定義參數                                | (Optional) |
 
 **範例：**
 
@@ -1412,26 +1412,26 @@ public void onNotification(int id, HashMap<String, Object> otherInfo) {
 void onFileTransfer(Object userInfo, File destFile, String srcPath, long sizeNow, long sizeAll, HashMap<String, String> fileInfo, FNDataTransferStatus status);
 ```
 
-| Param    | Description                                     | Note       |
-| -------- | ----------------------------------------------- | ---------- |
+|  Param   |                                               Description                                               |    Note    |
+| -------- | ------------------------------------------------------------------------------------------------------- | ---------- |
 | userInfo | [downloadFile](#FNRemoteCamera-downloadFile)、[uploadFile](#FNRemoteCamera-uploadFile) 所帶入的userInfo |            |
-| destFile | 本地目標檔案                                      |            |
-| srcPath  | 遠端來源路徑                                      |            |
-| sizeNow  | 已傳輸大小                                        |            |
-| sizeAll  | 總傳輸大小，-1代表未知大小                          |            |
-| fileInfo | [其他檔案參數](#OnRemoteCameraListener-onFileTransfer-FileInfo)                                   | (Optional) |
-| status   | [FNDataTransferStatus](#FNDataTransferStatus)                         |            |
+| destFile | 本地目標檔案                                                                                            |            |
+| srcPath  | 遠端來源路徑                                                                                            |            |
+| sizeNow  | 已傳輸大小                                                                                              |            |
+| sizeAll  | 總傳輸大小，-1代表未知大小                                                                              |            |
+| fileInfo | [其他檔案參數](#OnRemoteCameraListener-onFileTransfer-FileInfo)                                         | (Optional) |
+| status   | [FNDataTransferStatus](#FNDataTransferStatus)                                                           |            |
 
 <a name="OnRemoteCameraListener-onFileTransfer-FileInfo"></a>
 **其他檔案參數 (<HashMap<String, String\>)**
 
-| Key (String)              | Value Type | Description             | Unit | Note       |
-| ------------------------- | ---------- | ----------------------- | ---- | ---------- |
-| [VALUE_FILE_RESOLUTION](#FNConstants-GeneralValue) | String     | 檔案解析度               |      | (Optional) |
-| [VALUE_FILE_DURATION](#FNConstants-GeneralValue)   | String     | 影片長度                 | 秒(s) | (Optional) |
-| [VALUE_FILE_FPS](#FNConstants-GeneralValue)        | String     | 影片FPS                 |       | (Optional) |
+|                    Key (String)                    | Value Type |                               Description                                |  Unit |    Note    |
+| -------------------------------------------------- | ---------- | ------------------------------------------------------------------------ | ----- | ---------- |
+| [VALUE_FILE_RESOLUTION](#FNConstants-GeneralValue) | String     | 檔案解析度                                                               |       | (Optional) |
+| [VALUE_FILE_DURATION](#FNConstants-GeneralValue)   | String     | 影片長度                                                                 | 秒(s) | (Optional) |
+| [VALUE_FILE_FPS](#FNConstants-GeneralValue)        | String     | 影片FPS                                                                  |       | (Optional) |
 | [VALUE_FILE_PERMISSION](#FNConstants-GeneralValue) | String     | 檔案權限 [(備註3.2.1)](#OnRemoteCameraListener-onFileTransfer-Note3.2.1) |       | (Optional) |
-| ...                       | String     | 其他檔案資訊             |       | (Optional) |
+| ...                                                | String     | 其他檔案資訊                                                             |       | (Optional) |
 
 <a name="OnRemoteCameraListener-onFileTransfer-Note3.2.1"></a>
 **備註3.2.1:** &ensp;[VALUE_PERMISSION_READONLY](#FNConstants-GeneralValue)
@@ -1473,30 +1473,30 @@ public void onFileTransfer(Object userInfo, File destFile, String srcPath, long 
 void onThumbTransfer(Object userInfo, File destFile, String srcPath, long sizeNow, long sizeAll, HashMap<String, String> fileInfo, boolean isIdr, FNDataTransferStatus status);
 ```
 
-| Param    | Description                                     | Note       |
-| -------- | ----------------------------------------------- | ---------- |
-| userInfo | [downloadFile](#FNRemoteCamera-downloadFile)、[uploadFile](#FNRemoteCamera-uploadFile) 所帶入的userInfo |            |
-| destFile | 本地目標檔案                                      |            |
-| srcPath  | 遠端來源路徑                                      |            |
-| sizeNow  | 已傳輸大小                                        |            |
-| sizeAll  | 總傳輸大小，-1代表未知大小                          |            |
-| fileInfo | [其他檔案參數](#OnRemoteCameraListener-onFileTransfer-FileInfo)                                   | (Optional) |
-| isIdr    | 是否為idr frame [(備註3.3.1)](#OnRemoteCameraListener-onFileTransfer-Note3.3.1)                   |            |
-| status   | [FNDataTransferStatus](#FNDataTransferStatus)                         |            |
+|  Param   |                                   Description                                    |    Note    |
+| -------- | -------------------------------------------------------------------------------- | ---------- |
+| userInfo | [downloadThumb](#FNRemoteCamera-downloadThumb) 所帶入的userInfo                  |            |
+| destFile | 本地目標檔案                                                                     |            |
+| srcPath  | 遠端來源路徑                                                                     |            |
+| sizeNow  | 已傳輸大小                                                                       |            |
+| sizeAll  | 總傳輸大小，-1代表未知大小                                                       |            |
+| fileInfo | [其他檔案參數](#OnRemoteCameraListener-onThumbTransfer-FileInfo)                 | (Optional) |
+| isIdr    | 是否為idr frame [(備註3.3.1)](#OnRemoteCameraListener-onThumbTransfer-Note3.3.1) |            |
+| status   | [FNDataTransferStatus](#FNDataTransferStatus)                                    |            |
 
-<a name="OnRemoteCameraListener-onFileTransfer-Note3.3.1"></a>
+<a name="OnRemoteCameraListener-onThumbTransfer-Note3.3.1"></a>
 **備註3.3.1:** &ensp;若為idr frame，需要另外轉檔後才能使用
 
-<a name="OnRemoteCameraListener-onFileTransfer-FileInfo"></a>
+<a name="OnRemoteCameraListener-onThumbTransfer-FileInfo"></a>
 **其他檔案參數 (<HashMap<String, String\>)**
 
-| Key (String)              | Value Type | Description             | Unit | Note       |
-| ------------------------- | ---------- | ----------------------- | ---- | ---------- |
-| [VALUE_FILE_RESOLUTION](#FNConstants-GeneralValue) | String     | 檔案解析度               |      | (Optional) |
-| [VALUE_FILE_DURATION](#FNConstants-GeneralValue)   | String     | 影片長度                 | 秒(s) | (Optional) |
-| [VALUE_FILE_FPS](#FNConstants-GeneralValue)        | String     | 影片FPS                 |       | (Optional) |
-| [VALUE_FILE_PERMISSION](#FNConstants-GeneralValue) | String     | 檔案權限 [(備註3.3.2)](#OnRemoteCameraListener-onFileTransfer-Note3.3.2) |       | (Optional) |
-| ...                       | String     | 其他檔案資訊             |       | (Optional) |
+|                    Key (String)                    | Value Type |                                Description                                |  Unit |    Note    |
+| -------------------------------------------------- | ---------- | ------------------------------------------------------------------------- | ----- | ---------- |
+| [VALUE_FILE_RESOLUTION](#FNConstants-GeneralValue) | String     | 檔案解析度                                                                |       | (Optional) |
+| [VALUE_FILE_DURATION](#FNConstants-GeneralValue)   | String     | 影片長度                                                                  | 秒(s) | (Optional) |
+| [VALUE_FILE_FPS](#FNConstants-GeneralValue)        | String     | 影片FPS                                                                   |       | (Optional) |
+| [VALUE_FILE_PERMISSION](#FNConstants-GeneralValue) | String     | 檔案權限 [(備註3.3.2)](#OnRemoteCameraListener-onThumbTransfer-Note3.3.2) |       | (Optional) |
+| ...                                                | String     | 其他檔案資訊                                                              |       | (Optional) |
 
 <a name="OnRemoteCameraListener-onFileTransfer-Note3.3.2"></a>
 **備註3.3.2:** &ensp;[VALUE_PERMISSION_READONLY](#FNConstants-GeneralValue)
@@ -1590,23 +1590,23 @@ public enum FNDataTransferStatus {
 }
 ```
 
-| FNDataTransferStatus      | Description          |
-| ------------------------- | -------------------- |
-| DOWNLOADING               | 下載中                |
-| DOWNLOADED                | 下載完成              |
+|    FNDataTransferStatus   |                     Description                     |
+| ------------------------- | --------------------------------------------------- |
+| DOWNLOADING               | 下載中                                              |
+| DOWNLOADED                | 下載完成                                            |
 | DOWNLOAD_STOP             | 下載停止 [(備註4.1)](#FNDataTransferStatus-Note4.1) |
-| DOWNLOAD_CANNOT_STOP      | 不支援停止下載         |
-| DOWNLOAD_FILE_CREATE_FAIL | 本地檔案創建失敗        |
-| DOWNLOAD_SOURCE_NOT_FOUND | 遠端來源遺失           |
-| DOWNLOAD_NOT_SUPPORT      | 不支援下載             |
-| DOWNLOAD_FAIL             | 其他原因導致下載失敗    |
-| UPLOADING                 | 上傳中                |
-| UPLOADED                  | 上傳完成              |
+| DOWNLOAD_CANNOT_STOP      | 不支援停止下載                                      |
+| DOWNLOAD_FILE_CREATE_FAIL | 本地檔案創建失敗                                    |
+| DOWNLOAD_SOURCE_NOT_FOUND | 遠端來源遺失                                        |
+| DOWNLOAD_NOT_SUPPORT      | 不支援下載                                          |
+| DOWNLOAD_FAIL             | 其他原因導致下載失敗                                |
+| UPLOADING                 | 上傳中                                              |
+| UPLOADED                  | 上傳完成                                            |
 | UPLOAD_STOP               | 上傳停止 [(備註4.1)](#FNDataTransferStatus-Note4.1) |
-| UPLOAD_CANNOT_STOP        | 不支援停止上傳         |
-| UPLOAD_SOURCE_NOT_FOUND   | 本地檔案遺失           |
-| UPLOAD_NOT_SUPPORT        | 不支援上傳             |
-| UPLOAD_FAIL               | 其他原因導致上傳失敗    |
+| UPLOAD_CANNOT_STOP        | 不支援停止上傳                                      |
+| UPLOAD_SOURCE_NOT_FOUND   | 本地檔案遺失                                        |
+| UPLOAD_NOT_SUPPORT        | 不支援上傳                                          |
+| UPLOAD_FAIL               | 其他原因導致上傳失敗                                |
 
 <a name="FNDataTransferStatus-Note4.1"></a>
 **備註4.1:** &ensp;只有正在傳輸中的任務被停止才會有通知，傳輸列表內尚未傳輸的任務將會直接清空
@@ -1655,7 +1655,7 @@ public static final int DEFAULT_MIN_SCAN_PERIOD = 2000;  // 2 sec
 public static FNRemoteDiscovery getInstance(Context context);
 ```
 
-| Param   | Description |
+|  Param  | Description |
 | ------- | ----------- |
 | context | app Context |
 
@@ -1678,8 +1678,8 @@ FNRemoteDiscovery mRemoteDiscovery = FNRemoteDiscovery.getInstance(context);
 public void setConnectionProtocol(int connectionProtocol);
 ```
 
-| Param              | Description                                                                     |
-| ------------------ | ------------------------------------------------------------------------------- |
+|       Param        |                                                                       Description                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | connectionProtocol | 搜尋協議，預設值為 [CONNECTION_PROTOCOL_WIFI](#FNRemoteDiscovery-GeneralConstants) &#124; [CONNECTION_PROTOCOL_P2P](#FNRemoteDiscovery-GeneralConstants) |
 
 **範例：**
@@ -1701,8 +1701,8 @@ mRemoteDiscovery.setConnectionProtocol(FNRemoteDiscovery.CONNECTION_PROTOCOL_WIF
 public void setScanPeriod(int scanPeriod);
 ```
 
-| Param      | Description                                   | Unit    |
-| ---------- | --------------------------------------------- | ------- |
+|   Param    |                                    Description                                     |   Unit   |
+| ---------- | ---------------------------------------------------------------------------------- | -------- |
 | scanPeriod | 指定timeout，預設為 [DEFAULT_MIN_SCAN_PERIOD](#FNRemoteDiscovery-GeneralConstants) | 毫秒(ms) |
 
 **範例：**
@@ -1725,21 +1725,21 @@ mRemoteDiscovery.setScanPeriod(2000);
 public ArrayList<HashMap<String, String>> scanAllDevice(int scanTimeout);
 ```
 
-| Param      | Description                                   | Unit    |
-| ---------- | --------------------------------------------- | ------- |
+|   Param    |                                    Description                                     |   Unit   |
+| ---------- | ---------------------------------------------------------------------------------- | -------- |
 | scanPeriod | 指定timeout，預設為 [DEFAULT_MIN_SCAN_PERIOD](#FNRemoteDiscovery-GeneralConstants) | 毫秒(ms) |
 
 **命令回傳 (ArrayList<HashMap<String, String\>\>)**
 
-| Key (String)     | Value Type | Description          | Note       |
-| ---------------- | ---------- | -------------------- | ---------- |
-| [KEY_IP](#FNRemoteDiscovery-GeneralConstants)       | String     | 裝置IP                |            |
-| [KEY_MAC](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置MAC               |            |
-| [KEY_SSID](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置WiFi SSID         | (Optional) |
+|                     Key (String)                    | Value Type |                            Description                             |    Note    |
+| --------------------------------------------------- | ---------- | ------------------------------------------------------------------ | ---------- |
+| [KEY_IP](#FNRemoteDiscovery-GeneralConstants)       | String     | 裝置IP                                                             |            |
+| [KEY_MAC](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置MAC                                                            |            |
+| [KEY_SSID](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置WiFi SSID                                                      | (Optional) |
 | [KEY_TYPE](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置廠商 [(備註5.4.1)](#FNRemoteDiscovery-scanAllDevice-Note5.4.1) | (Optional) |
-| [KEY_MSG](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置訊息              | (Optional) |
-| [KEY_NAME](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置名稱、BLE名稱      | (Optional) |
-| [KEY_UID](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置UID               | (Optional) |
+| [KEY_MSG](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置訊息                                                           | (Optional) |
+| [KEY_NAME](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置名稱、BLE名稱                                                  | (Optional) |
+| [KEY_UID](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置UID                                                            | (Optional) |
 | [KEY_PROTOCOL](#FNRemoteDiscovery-GeneralConstants) | String     | 搜尋協議 [(備註5.4.2)](#FNRemoteDiscovery-scanAllDevice-Note5.4.2) |            |
 
 <a name="FNRemoteDiscovery-scanAllDevice-Note5.4.1"></a>
@@ -1788,8 +1788,8 @@ deviceList:
 public synchronized void registerListener(OnRemoteDiscoveryListener listener);
 ```
 
-| Param    | Description                         |
-| -------- | ----------------------------------- |
+|  Param   |                          Description                           |
+| -------- | -------------------------------------------------------------- |
 | listener | 實例化 [OnRemoteDiscoveryListener](#OnRemoteDiscoveryListener) |
 
 **範例：**
@@ -1814,8 +1814,8 @@ mRemoteDiscovery.registerListener(mRemoteDiscoveryListener);
 public synchronized void unregisterListener(OnRemoteDiscoveryListener listener);
 ```
 
-| Param    | Description                         |
-| -------- | ----------------------------------- |
+|  Param   |                          Description                           |
+| -------- | -------------------------------------------------------------- |
 | listener | 實例化 [OnRemoteDiscoveryListener](#OnRemoteDiscoveryListener) |
 
 **範例：**
@@ -1834,9 +1834,9 @@ mRemoteDiscovery.unregisterListener(mRemoteDiscoveryListener);
 public void startOtusP2pServer(String domainName, OnOtusP2pListener listener);
 ```
 
-| Param      | Description                 |
-| ---------- | --------------------------- |
-| domainName | Otus 域名                    |
+|   Param    |                  Description                   |
+| ---------- | ---------------------------------------------- |
+| domainName | Otus 域名                                      |
 | listener   | 實例化 [OnOtusP2pListener](#OnOtusP2pListener) |
 
 **範例：**
@@ -1884,8 +1884,8 @@ mRemoteDiscovery.stopOtusP2pServer();
 public void setOtusP2pUids(FNOtusP2pInfo... infos);
 ```
 
-| Param | Description                  |
-| ----- | ---------------------------- |
+| Param |                 Description                  |
+| ----- | -------------------------------------------- |
 | infos | [FNOtusP2pInfo](#FNOtusP2pInfo) 配對物件列表 |
 
 **範例：**
@@ -1908,22 +1908,22 @@ OnRemoteDiscoveryListener將回傳所有可嘗試連線的裝置
 void onDeviceListUpdated(ArrayList<HashMap<String, String>> deviceList);
 ```
 
-| Param      | Description |
-| ---------- | ----------- |
+|   Param    |                              Description                              |
+| ---------- | --------------------------------------------------------------------- |
 | deviceList | [裝置列表](#OnRemoteDiscoveryListener-onDeviceListUpdated-DeviceList) |
 
 <a name="OnRemoteDiscoveryListener-onDeviceListUpdated-DeviceList"></a>
 **裝置列表 (ArrayList<HashMap<String, String\>\>)**
 
-| Key (String)     | Value Type | Description          | Note       |
-| ---------------- | ---------- | -------------------- | ---------- |
-| [KEY_IP](#FNRemoteDiscovery-GeneralConstants)       | String     | 裝置IP                |            |
-| [KEY_MAC](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置MAC               |            |
-| [KEY_SSID](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置WiFi SSID         | (Optional) |
+|                     Key (String)                    | Value Type |                                   Description                                    |    Note    |
+| --------------------------------------------------- | ---------- | -------------------------------------------------------------------------------- | ---------- |
+| [KEY_IP](#FNRemoteDiscovery-GeneralConstants)       | String     | 裝置IP                                                                           |            |
+| [KEY_MAC](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置MAC                                                                          |            |
+| [KEY_SSID](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置WiFi SSID                                                                    | (Optional) |
 | [KEY_TYPE](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置廠商 [(備註6.1.1)](#OnRemoteDiscoveryListener-onDeviceListUpdated-Note6.1.1) | (Optional) |
-| [KEY_MSG](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置訊息              | (Optional) |
-| [KEY_NAME](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置名稱、BLE名稱      | (Optional) |
-| [KEY_UID](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置UID               | (Optional) |
+| [KEY_MSG](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置訊息                                                                         | (Optional) |
+| [KEY_NAME](#FNRemoteDiscovery-GeneralConstants)     | String     | 裝置名稱、BLE名稱                                                                | (Optional) |
+| [KEY_UID](#FNRemoteDiscovery-GeneralConstants)      | String     | 裝置UID                                                                          | (Optional) |
 | [KEY_PROTOCOL](#FNRemoteDiscovery-GeneralConstants) | String     | 搜尋協議 [(備註6.1.2)](#OnRemoteDiscoveryListener-onDeviceListUpdated-Note6.1.2) |            |
 
 <a name="OnRemoteDiscoveryListener-onDeviceListUpdated-Note6.1.1"></a>
@@ -1975,9 +1975,9 @@ OnOtusP2pListener將回傳所有Otus P2P配對物件配對錯誤資訊
 void onOtusP2pError(FNOtusP2pInfo info, int error);
 ```
 
-| Param | Description            |
-| ----- | ---------------------- |
-| info  | [Otus P2P配對物件](#FNOtusP2pInfo)    |
+| Param |                     Description                     |
+| ----- | --------------------------------------------------- |
+| info  | [Otus P2P配對物件](#FNOtusP2pInfo)                  |
 | error | [Otus P2P ErrorCode](#FNConstants-OtusP2PErrorCode) |
 
 **範例：**
@@ -2004,10 +2004,10 @@ public FNOtusP2pInfo(String mac, String uid);
 public FNOtusP2pInfo(String mac, String uid, String password);
 ```
 
-| Param    | Description           |
-| -------- | --------------------- |
-| mac      | P2P配對MAC             |
-| uid      | P2P配對UID             |
+|  Param   |        Description        |
+| -------- | ------------------------- |
+| mac      | P2P配對MAC                |
+| uid      | P2P配對UID                |
 | password | P2P配對密碼，預設為空字串 |
 
 **範例：**
