@@ -8,8 +8,9 @@ FNCamera SDK目的是為了讓開發者能快速與不同家相機晶片進行�
 ## 申請API_KEY
 - 在Android不同packageName需要申請個別API_KEY
 - 在iOS不同bundleID需要申請個別API_KEY
-- 取得FNCamera SDK以及API_KEY後，請參考 [SDK使用說明](#sdk使用說明) 內有說明各平台如何設置
+- 取得FNCamera SDK以及API_KEY後，請參考 [SDK使用說明](#lalala) 內有說明各平台如何設置
 
+<a name="lalala"></a>
 ## SDK使用說明
 [Android SDK 使用說明](https://bitbucket.org/fusionnextinc/fncamera/wiki/Home_Android)
 
