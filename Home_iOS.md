@@ -81,8 +81,8 @@ dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
 | ------ | ----------- | -------- |
 | millis | 預設timeout | 毫秒(ms) |
 
-<a name="FNRemoteCamera-setRemoteCameraListener"></a>
-## 2.2 - setRemoteCameraListener
+<a name="FNRemoteCamera-setDelegate"></a>
+## 2.2 - setDelegate
 監聽相機通知、狀態回傳
 
 ``` objc

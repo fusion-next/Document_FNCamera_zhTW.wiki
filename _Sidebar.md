@@ -73,7 +73,7 @@
 &emsp;[1.1 - 設置API_KEY](https://github.com/fusion-next/Document_FNCamera/wiki/Home_iOS#Environment-API_KEY)  
 [2. 相機控制 - FNRemoteCamera](https://github.com/fusion-next/Document_FNCamera/wiki/Home_iOS#FNRemoteCamera)  
 &emsp;[2.1 - setCustomTimeout](https://github.com/fusion-next/Document_FNCamera/wiki/Home_iOS#FNRemoteCamera-setCustomTimeout)  
-&emsp;[2.2 - setRemoteCameraListener](https://github.com/fusion-next/Document_FNCamera/wiki/Home_iOS#FNRemoteCamera-setRemoteCameraListener)  
+&emsp;[2.2 - setDelegate](https://github.com/fusion-next/Document_FNCamera/wiki/Home_iOS#FNRemoteCamera-setDelegate)  
 &emsp;[2.3 - isCommandReady](https://github.com/fusion-next/Document_FNCamera/wiki/Home_iOS#FNRemoteCamera-isCommandReady)  
 &emsp;[2.4 - connect](https://github.com/fusion-next/Document_FNCamera/wiki/Home_iOS#FNRemoteCamera-connect)  
 &emsp;[2.5 - disconnect](https://github.com/fusion-next/Document_FNCamera/wiki/Home_iOS#FNRemoteCamera-disconnect)  
