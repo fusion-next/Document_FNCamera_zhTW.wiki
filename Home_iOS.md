@@ -631,7 +631,7 @@ response:
                 @"name": @"PIC0002.jpg",
                 @"path": @"/tmp/DCIM/PIC0002.jpg",
                 @"date": @"2018-01-02 00:00:00",
-                @"size": @"512"
+                @"size": @"512",
                 @"resolution": @"4032x3024"
             },
             @{
@@ -713,7 +713,7 @@ response:
     @"format": @"on",
     @"wifi": @"TestWiFi|00000000",
     @"wifi_ssid": @"TestWiFi",
-    @"wifi_password": @"00000000"
+    @"wifi_password": @"00000000",
     @"mode": @"video"
 }
 ```
@@ -799,7 +799,7 @@ response:
 NSDictionary<NSString *, id> *response = [_remoteCamera getSettingOptions:TYPE_WIFI];
 response:
 @{
-    @"errorCode": @0
+    @"errorCode": @0,
     @"type": @"wifi",
     @"param": @"ssid|password",
     @"permission": @"settable",
@@ -841,7 +841,7 @@ response:
 | [KEY_PARAMETER](#FNConstants-GeneralKey)  | NSString * | [特殊設定狀態](#FNRemoteCamera-setSetting-param) | (Optional) |
 
 <a name="FNRemoteCamera-setSetting-param"></a>
-**特殊設定狀態 (NSString *)**
+**特殊設定狀態 (NSString \*)**
 
 |                             KEY_PARAMETER                              |       Description        |
 | ---------------------------------------------------------------------- | ------------------------ |
@@ -1174,8 +1174,8 @@ response:
 **範例：**
 
 ``` objc
-- (void)onNotification:(FNNotification)notificationId otherInfo:(NSDictionary *)otherInfo;
-    if (id == NOTIFICATION_VF_STOP_WITH_ACTION_COMPLETE) {
+- (void)onNotification:(FNNotification)notificationId otherInfo:(NSDictionary *)otherInfo {
+    if (notificationId == NOTIFICATION_VF_STOP_WITH_ACTION_COMPLETE) {
         // 等待播放器完全停止
         [_remoteCamera actionComplete:notificationId];
     }
@@ -1195,7 +1195,7 @@ response:
 | ----- | ----------- |
 | type  | 相機設定    |
 
-**命令回傳 (NSString *)**
+**命令回傳 (NSString \*)**
 
 | typeOut (NSString *) |  Description   |
 | -------------------- | -------------- |
@@ -1205,7 +1205,7 @@ response:
 
 ``` objc
 // 任意線程
-NSString * typeOut = [_remoteCamera typeOut:@"app_status"];
+NSString *typeOut = [_remoteCamera typeOut:@"app_status"];
 typeOut: @"status"
 ```
 
@@ -1226,7 +1226,7 @@ typeOut: @"status"
 | type  | 相機設定     |
 | param | 相機設定參數 |
 
-**命令回傳 (NSString *)**
+**命令回傳 (NSString \*)**
 
 | paramOut (NSString *) |    Description     |
 | --------------------- | ------------------ |
@@ -1236,9 +1236,9 @@ typeOut: @"status"
 
 ``` objc
 // 任意線程
-NSString * typeOut = [_remoteCamera typeOut:@"video_cyclic"];
+NSString *typeOut = [_remoteCamera typeOut:@"video_cyclic"];
 typeOut: @"video_cyclic"
-NSString * paramOut = [_remoteCamera paramOut:typeOut param:@"3minutes"];
+NSString *paramOut = [_remoteCamera paramOut:typeOut param:@"3minutes"];
 paramOut: @"3 min"
 ```
 
@@ -1253,18 +1253,18 @@ paramOut: @"3 min"
 - (void)onNotification:(FNNotification)notificationId otherInfo:(NSDictionary *)otherInfo;
 ```
 
-|     Param      |                            Description                             |    Note    |
-| -------------- | ------------------------------------------------------------------ | ---------- |
-| notificationId | [NotificationID](#FNConstants-NotificationID)                      |            |
+|     Param      |                          Description                           |    Note    |
+| -------------- | -------------------------------------------------------------- | ---------- |
+| notificationId | [NotificationID](#FNConstants-NotificationID)                  |            |
 | otherInfo      | [其他自定義參數](#FNListenerDelegate-onNotification-OtherInfo) | (Optional) |
 
 <a name="FNListenerDelegate-onNotification-OtherInfo"></a>
-**其他自定義參數 (<HashMap<String, Object\>)**
+**其他自定義參數 (<HashMap<NSString \*, id\>)**
 
 |               Key (String)               | Value Type |      Description       |    Note    |
 | ---------------------------------------- | ---------- | ---------------------- | ---------- |
-| [KEY_PARAMETER](#FNConstants-GeneralKey) | Object     | 通知資訊或原始通知內容 | (Optional) |
-| ...                                      | Object     | 其他通知資訊           | (Optional) |
+| [KEY_PARAMETER](#FNConstants-GeneralKey) | id         | 通知資訊或原始通知內容 | (Optional) |
+| ...                                      | id         | 其他通知資訊           | (Optional) |
 
 **範例：**
 
@@ -1337,7 +1337,7 @@ paramOut: @"3 min"
 | status   | [FNDataTransferStatus](#FNDataTransferStatus)                                                           |            |
 
 <a name="FNListenerDelegate-onFileTransfer-FileInfo"></a>
-**其他檔案參數 (<NSDictionary *<NSString *, NSString *\>)**
+**其他檔案參數 (<NSDictionary<NSString \*, NSString \*\> \*)**
 
 |                  Key (NSString *)                  | Value Type |                             Description                              |  Unit |    Note    |
 | -------------------------------------------------- | ---------- | -------------------------------------------------------------------- | ----- | ---------- |
@@ -1408,7 +1408,7 @@ paramOut: @"3 min"
 **備註3.3.1:** &ensp;若為idr frame，需要另外轉檔後才能使用
 
 <a name="FNListenerDelegate-onThumbTransfer-FileInfo"></a>
-**其他檔案參數 (<NSDictionary *<NSString *, NSString *\>)**
+**其他檔案參數 (<NSDictionary<NSString \*, NSString \*\> \*)**
 
 |                  Key (NSString *)                  | Value Type |                              Description                              |  Unit |    Note    |
 | -------------------------------------------------- | ---------- | --------------------------------------------------------------------- | ----- | ---------- |
@@ -1418,13 +1418,12 @@ paramOut: @"3 min"
 | [VALUE_FILE_PERMISSION](#FNConstants-GeneralValue) | NSString * | 檔案權限 [(備註3.3.2)](#FNListenerDelegate-onThumbTransfer-Note3.3.2) |       | (Optional) |
 | ...                                                | NSString * | 其他檔案資訊                                                          |       | (Optional) |
 
-<a name="FNListenerDelegate-onFileTransfer-Note3.3.2"></a>
+<a name="FNListenerDelegate-onThumbTransfer-Note3.3.2"></a>
 **備註3.3.2:** &ensp;[VALUE_PERMISSION_READONLY](#FNConstants-GeneralValue)
 
 **範例：**
 
 ``` objc
-@Override
 - (void)onThumbTransfer:(id)userInfo destPath:(NSString *)destPath srcPath:(NSString *)srcPath sizeNow:(long long)sizeNow sizeAll:(long long)sizeAll fileInfo:(NSDictionary *)fileInfo isIdr:(BOOL)isIdr status:(FNDataTransferStatus)status {
     switch (status) {
         case DOWNLOADED: {
@@ -1603,7 +1602,7 @@ FNRemoteDiscovery *_remoteDiscovery = [FNRemoteDiscovery shareInstance];
 
 ``` objc
 // 任意線程
-[_remoteDiscovery setConnectionProtocol:FNDiscoveryProtocolWifi | FNDiscoveryProtocolP2p];
+[_remoteDiscovery setDiscoveryProtocol:FNDiscoveryProtocolWifi | FNDiscoveryProtocolP2p];
 ```
 
 <a name="FNRemoteDiscovery-setScanPeriod"></a>
@@ -1688,7 +1687,7 @@ deviceList:
     },
     @{
         @"IP": @"ble:MM:NN:OO:PP:QQ:RR",
-        @"MAC": "@MM:NN:OO:PP:QQ:RR",
+        @"MAC": @"MM:NN:OO:PP:QQ:RR",
         @"NAME": @"BLECamera",
         @"TYPE": @"AMBA",
         @"PROTOCOL": @"BLE"
@@ -1804,7 +1803,7 @@ NSString *domainName = @"domain_name";
 **範例：**
 
 ``` objc
-FNOtusP2pInfo *info1 = [[FNOtusP2pInfo alloc] initWithUid:@"zxcvbnmasdfghjkl" mac:@"AA:BB:CC:DD:EE:FF" password:"12345678"];
+FNOtusP2pInfo *info1 = [[FNOtusP2pInfo alloc] initWithUid:@"zxcvbnmasdfghjkl" mac:@"AA:BB:CC:DD:EE:FF" password:@"12345678"];
 FNOtusP2pInfo *info2 = [[FNOtusP2pInfo alloc] initWithUid:@"qwertyuiopasdfgh" mac:@"GG:HH:II:JJ:KK:LL"];
 // 任意線程
 [_remoteDiscovery setOtusP2pUids:@[info1, info2]];
@@ -1896,7 +1895,7 @@ FNOtusP2pListener將回傳所有Otus P2P配對物件配對錯誤資訊
 
 ``` objc
 - (void)didOtusP2pInfoError:(FNOtusP2pInfo *)info error:(unsigned int)error {
-    info: @[@"mac": @"AA:BB:CC:DD:EE:FF", @"uid": @"zxcvbnmasdfghjkl", @"password": @"12345678"]
+    info: [@"mac": @"AA:BB:CC:DD:EE:FF", @"uid": @"zxcvbnmasdfghjkl", @"password": @"12345678"]
     switch (error) {
         case OTUS_P2P_AUTH_ERROR: {
             // Otus P2P配對物件密碼錯誤
@@ -1926,7 +1925,7 @@ Otus P2P配對物件，將帶入 [setOtusP2pUids](#FNRemoteDiscovery-setOtusP2pU
 ``` objc
 // 任意線程
 FNOtusP2pInfo *info1 = [[FNOtusP2pInfo alloc] initWithUid:@"qwertyuiopasdfgh" mac:@"GG:HH:II:JJ:KK:LL"];
-FNOtusP2pInfo *info2 = [[FNOtusP2pInfo alloc] initWithUid:@"zxcvbnmasdfghjkl" mac:@"AA:BB:CC:DD:EE:FF" password:"12345678"];
+FNOtusP2pInfo *info2 = [[FNOtusP2pInfo alloc] initWithUid:@"zxcvbnmasdfghjkl" mac:@"AA:BB:CC:DD:EE:FF" password:@"12345678"];
 ```
 
 <a name="FNConstants"></a>

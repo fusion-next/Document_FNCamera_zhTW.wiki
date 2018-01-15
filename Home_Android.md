@@ -661,7 +661,7 @@ response:
                 "name": "PIC0002.jpg",
                 "path": "/tmp/DCIM/PIC0002.jpg",
                 "date": "2018-01-02 00:00:00",
-                "size": "512"
+                "size": "512",
                 "resolution": "4032x3024"
             },
             {
@@ -743,7 +743,7 @@ response:
     "format": "on",
     "wifi": "TestWiFi|00000000",
     "wifi_ssid": "TestWiFi",
-    "wifi_password": "00000000"
+    "wifi_password": "00000000",
     "mode": "video"
 }
 ```
@@ -829,7 +829,7 @@ public HashMap<String, Object> getSettingOptions(String type, int timeout);
 HashMap<String, Object> response = mRemoteCamera.getSettingOptions(FNConstants.TYPE_WIFI);
 response:
 {
-    "errorCode": 0
+    "errorCode": 0,
     "type": "wifi",
     "param": "ssid|password",
     "permission": "settable",
@@ -864,10 +864,10 @@ public HashMap<String, Object> setSetting(String type, String param, boolean res
 
 **命令回傳 (HashMap<String, Object\>)**
 
-| Key (String)                              | Value Type | Description                                    | Note       |
-| ----------------------------------------- | ---------- | ---------------------------------------------- | ---------- |
-| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)            |            |
-| [KEY_TYPE](#FNConstants-GeneralKey)       | String     | 相機設定                                        |            |
+|                Key (String)               | Value Type |                   Description                    |    Note    |
+| ----------------------------------------- | ---------- | ------------------------------------------------ | ---------- |
+| [KEY_ERROR_CODE](#FNConstants-GeneralKey) | int        | [ErrorCode](#FNConstants-ErrorCode)              |            |
+| [KEY_TYPE](#FNConstants-GeneralKey)       | String     | 相機設定                                         |            |
 | [KEY_PARAMETER](#FNConstants-GeneralKey)  | String     | [特殊設定狀態](#FNRemoteCamera-setSetting-param) | (Optional) |
 
 <a name="FNRemoteCamera-setSetting-param"></a>
@@ -1439,7 +1439,7 @@ void onThumbTransfer(Object userInfo, File destFile, String srcPath, long sizeNo
 | [VALUE_FILE_PERMISSION](#FNConstants-GeneralValue) | String     | 檔案權限 [(備註3.3.2)](#OnRemoteCameraListener-onThumbTransfer-Note3.3.2) |       | (Optional) |
 | ...                                                | String     | 其他檔案資訊                                                              |       | (Optional) |
 
-<a name="OnRemoteCameraListener-onFileTransfer-Note3.3.2"></a>
+<a name="OnRemoteCameraListener-onThumbTransfer-Note3.3.2"></a>
 **備註3.3.2:** &ensp;[VALUE_PERMISSION_READONLY](#FNConstants-GeneralValue)
 
 **範例：**
