@@ -83,7 +83,7 @@ public static final int DEFAULT_TIMEOUT = -1;
 
 ``` java
 // 主線程
-HashMap<String, Object> response = mRemoteCamera.fnRemoteCamera.startRecord();
+HashMap<String, Object> response = mRemoteCamera.startRecord();
 ```
 
 **改用**
@@ -93,7 +93,7 @@ new Thread(new Runnable() {
     @Override
     public void run() {
         // 非主線程
-        HashMap<String, Object> response = mRemoteCamera.fnRemoteCamera.startRecord();
+        HashMap<String, Object> response = mRemoteCamera.startRecord();
     }
 }).start();
 ```
@@ -196,7 +196,7 @@ public HashMap<String, Object> connect(String ip, byte[] secret, boolean isLiveM
 
 ``` java
 // 任意線程
-FNRemoteCamera mRemoteCamera = new mRemoteCamera();
+FNRemoteCamera mRemoteCamera = new FNRemoteCamera();
 // 非主線程
 HashMap<String, Object> response = mRemoteCamera.connect("192.168.42.1", true);
 response:
@@ -993,11 +993,11 @@ public void downloadFile(Object userInfo, File destFile, String srcPath, boolean
 
 ``` java
 // 任意線程
-downloadFile(null, new File("/phone/Download/MOV0001.mp4"), "/tmp/DCIM/MOV0001.mp4", false, 1, true);
-downloadFile(null, new File("/phone/Download/MOV0002.mp4"), "/tmp/DCIM/MOV0002.mp4", false, 0, true);
-downloadFile(null, new File("/phone/Download/MOV0003.mp4"), "/tmp/DCIM/MOV0003.mp4", false, 0, true);
-downloadFile(null, new File("/phone/Download/MOV0004.mp4"), "/tmp/DCIM/MOV0004.mp4", false, -1, true);
-downloadFile(null, new File("/phone/Download/MOV0005.mp4"), "/tmp/DCIM/MOV0005.mp4", true, -1, true);
+mRemoteCamera.downloadFile(null, new File("/phone/Download/MOV0001.mp4"), "/tmp/DCIM/MOV0001.mp4", false, 1, true);
+mRemoteCamera.downloadFile(null, new File("/phone/Download/MOV0002.mp4"), "/tmp/DCIM/MOV0002.mp4", false, 0, true);
+mRemoteCamera.downloadFile(null, new File("/phone/Download/MOV0003.mp4"), "/tmp/DCIM/MOV0003.mp4", false, 0, true);
+mRemoteCamera.downloadFile(null, new File("/phone/Download/MOV0004.mp4"), "/tmp/DCIM/MOV0004.mp4", false, -1, true);
+mRemoteCamera.downloadFile(null, new File("/phone/Download/MOV0005.mp4"), "/tmp/DCIM/MOV0005.mp4", true, -1, true);
 
 // MOV0001.mp4加入瞬間只有1個任務，第一個下載
 // MOV0005.mp4優先級數字最小，並且由清單上方加入，第二個下載
@@ -1026,18 +1026,18 @@ public void stopDownloadFile(String srcPath, boolean deleteCache, int timeout);
 | deleteCache | 是否清除尚未完成下載殘暫存                                              |          |
 | timeout     | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
-**範例 (停止指定檔案)：**
+**範例 (停止指定檔案下載任務)：**
 
 ``` java
 // 任意線程
 stopDownloadFile("/tmp/DCIM/MOV0001.mp4", false);
 ```
 
-**範例 (停止所有檔案)：**
+**範例 (停止所有檔案下載任務)：**
 
 ``` java
 // 任意線程
-stopDownloadFile(null);
+mRemoteCamera.stopDownloadFile(null, false);
 ```
 
 <a name="FNRemoteCamera-downloadThumb"></a>
@@ -1068,11 +1068,11 @@ public void downloadThumb(Object userInfo, File destFile, String srcPath, boolea
 
 ``` java
 // 任意線程
-downloadThumb(null, new File("/phone/Cache/MOV0001.thumb"), "/tmp/DCIM/MOV0001.mp4", false, 1);
-downloadThumb(null, new File("/phone/Cache/MOV0002.thumb"), "/tmp/DCIM/MOV0002.mp4", false, 0);
-downloadThumb(null, new File("/phone/Cache/MOV0003.thumb"), "/tmp/DCIM/MOV0003.mp4", false, 0);
-downloadThumb(null, new File("/phone/Cache/MOV0004.thumb"), "/tmp/DCIM/MOV0004.mp4", false, -1);
-downloadThumb(null, new File("/phone/Cache/MOV0005.thumb"), "/tmp/DCIM/MOV0005.mp4", true, -1);
+mRemoteCamera.downloadThumb(null, new File("/phone/Cache/MOV0001.thumb"), "/tmp/DCIM/MOV0001.mp4", false, 1);
+mRemoteCamera.downloadThumb(null, new File("/phone/Cache/MOV0002.thumb"), "/tmp/DCIM/MOV0002.mp4", false, 0);
+mRemoteCamera.downloadThumb(null, new File("/phone/Cache/MOV0003.thumb"), "/tmp/DCIM/MOV0003.mp4", false, 0);
+mRemoteCamera.downloadThumb(null, new File("/phone/Cache/MOV0004.thumb"), "/tmp/DCIM/MOV0004.mp4", false, -1);
+mRemoteCamera.downloadThumb(null, new File("/phone/Cache/MOV0005.thumb"), "/tmp/DCIM/MOV0005.mp4", true, -1);
 
 // MOV0001.mp4加入瞬間只有1個任務，第一個下載
 // MOV0005.mp4優先級數字最小，並且由清單上方加入，第二個下載
@@ -1100,18 +1100,18 @@ public void stopDownloadThumb(String srcPath, int timeout);
 | srcPath | 遠端來源路徑                                                            |          |
 | timeout | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
-**範例 (停止指定檔案)：**
+**範例 (停止指定縮圖下載任務)：**
 
 ``` java
 // 任意線程
 stopDownloadThumb("/tmp/DCIM/MOV0001.mp4");
 ```
 
-**範例 (停止所有檔案)：**
+**範例 (停止所有縮圖下載任務)：**
 
 ``` java
 // 任意線程
-stopDownloadThumb(null);
+mRemoteCamera.stopDownloadThumb(null);
 ```
 
 <a name="FNRemoteCamera-uploadFile"></a>
@@ -1142,11 +1142,11 @@ public void uploadFile(Object userInfo, File srcFile, String destPath, boolean t
 
 ``` java
 // 任意線程
-uploadFile(null, new File("/phone/Download/MOV0001.mp4"), "/tmp/DCIM/MOV0001.mp4", false, 1);
-uploadFile(null, new File("/phone/Download/MOV0002.mp4"), "/tmp/DCIM/MOV0002.mp4", false, 0);
-uploadFile(null, new File("/phone/Download/MOV0003.mp4"), "/tmp/DCIM/MOV0003.mp4", false, 0);
-uploadFile(null, new File("/phone/Download/MOV0004.mp4"), "/tmp/DCIM/MOV0004.mp4", false, -1);
-uploadFile(null, new File("/phone/Download/MOV0005.mp4"), "/tmp/DCIM/MOV0005.mp4", true, -1);
+mRemoteCamera.uploadFile(null, new File("/phone/Download/MOV0001.mp4"), "/tmp/DCIM/MOV0001.mp4", false, 1);
+mRemoteCamera.uploadFile(null, new File("/phone/Download/MOV0002.mp4"), "/tmp/DCIM/MOV0002.mp4", false, 0);
+mRemoteCamera.uploadFile(null, new File("/phone/Download/MOV0003.mp4"), "/tmp/DCIM/MOV0003.mp4", false, 0);
+mRemoteCamera.uploadFile(null, new File("/phone/Download/MOV0004.mp4"), "/tmp/DCIM/MOV0004.mp4", false, -1);
+mRemoteCamera.uploadFile(null, new File("/phone/Download/MOV0005.mp4"), "/tmp/DCIM/MOV0005.mp4", true, -1);
 
 // MOV0001.mp4加入瞬間只有1個任務，第一個上傳
 // MOV0005.mp4優先級數字最小，並且由清單上方加入，第二個上傳
@@ -1174,18 +1174,18 @@ public void stopUploadFile(String destPath, int timeout);
 | destPath | 本地來源路徑                                                            |          |
 | timeout  | 指定timeout，預設為 [DEFAULT_TIMEOUT](#FNRemoteCamera-GeneralConstants) | 毫秒(ms) |
 
-**範例 (停止指定檔案)：**
+**範例 (停止指定檔案上傳任務)：**
 
 ``` java
 // 任意線程
-stopUploadFile("/phone/Download/MOV0001.mp4");
+mRemoteCamera.stopUploadFile("/phone/Download/MOV0001.mp4");
 ```
 
-**範例 (停止所有檔案)：**
+**範例 (停止所有檔案上傳任務)：**
 
 ``` java
 // 任意線程
-stopUploadFile(null);
+mRemoteCamera.stopUploadFile(null);
 ```
 
 <a name="FNRemoteCamera-actionComplete"></a>
@@ -1208,7 +1208,7 @@ public void actionComplete(int notification);
 public void onNotification(int id, HashMap<String, Object> otherInfo) {
     if (id == FNConstants.NOTIFICATION_VF_STOP_WITH_ACTION_COMPLETE) {
         // 等待播放器完全停止
-        actionComplete(id);
+        mRemoteCamera.actionComplete(id);
     }
 }
 ```
@@ -1236,7 +1236,7 @@ public String typeOut(String type);
 
 ``` java
 // 任意線程
-String typeOut = typeOut("app_status");
+String typeOut = mRemoteCamera.typeOut("app_status");
 typeOut: "status"
 ```
 
@@ -1267,9 +1267,9 @@ public String paramOut(String type, String param);
 
 ``` java
 // 任意線程
-String typeOut = typeOut("video_cyclic");
+String typeOut = mRemoteCamera.typeOut("video_cyclic");
 typeOut: "video_cyclic"
-String paramOut = paramOut(typeOut, "3minutes");
+String paramOut = mRemoteCamera.paramOut(typeOut, "3minutes");
 paramOut: "3 min"
 ```
 
@@ -1284,10 +1284,18 @@ paramOut: "3 min"
 void onNotification(int id, HashMap<String, Object> otherInfo);
 ```
 
-|   Param   |                  Description                  |    Note    |
-| --------- | --------------------------------------------- | ---------- |
-| id        | [NotificationID](#FNConstants-NotificationID) |            |
-| otherInfo | 其他自定義參數                                | (Optional) |
+|   Param   |                            Description                             |    Note    |
+| --------- | ------------------------------------------------------------------ | ---------- |
+| id        | [NotificationID](#FNConstants-NotificationID)                      |            |
+| otherInfo | [其他自定義參數](#OnRemoteCameraListener-onNotification-OtherInfo) | (Optional) |
+
+<a name="OnRemoteCameraListener-onNotification-OtherInfo"></a>
+**其他自定義參數 (<HashMap<String, Object\>)**
+
+|               Key (String)               | Value Type |      Description       |    Note    |
+| ---------------------------------------- | ---------- | ---------------------- | ---------- |
+| [KEY_PARAMETER](#FNConstants-GeneralKey) | Object     | 通知資訊或原始通知內容 | (Optional) |
+| ...                                      | Object     | 其他通知資訊           | (Optional) |
 
 **範例：**
 
@@ -1306,7 +1314,7 @@ public void onNotification(int id, HashMap<String, Object> otherInfo) {
         }
         case FNConstants.NOTIFICATION_VF_STOP_WITH_ACTION_COMPLETE: {
             // 等待播放器完全停止
-            actionComplete(id);
+            mRemoteCamera.actionComplete(id);
         }
         case FNConstants.NOTIFICATION_STARTING_VIDEO_RECORD: {
             // 開始錄影通知
@@ -1328,7 +1336,7 @@ public void onNotification(int id, HashMap<String, Object> otherInfo) {
         }
         case FNConstants.NOTIFICATION_VF_STOP_WITH_ACTION_COMPLETE: {
             // 等待播放器完全停止
-            actionComplete(id);
+            mRemoteCamera.actionComplete(id);
         }
         case FNConstants.NOTIFICATION_STARTING_VIDEO_RECORD: {
             // 開始錄影通知
@@ -1503,7 +1511,7 @@ public void onDisconnected() {
 ## 4. 傳輸狀態 - FNDataTransferStatus
 檔案、縮圖傳輸狀態
 
-```java
+``` java
 public enum FNDataTransferStatus {
     DOWNLOADING,
     DOWNLOADED,
@@ -1546,7 +1554,7 @@ public enum FNDataTransferStatus {
 
 <a name="FNRemoteDiscovery"></a>
 ## 5. 尋找設備 - FNRemoteDiscovery
-FNRemoteDiscovery可搜尋所有可嘗試連線的裝置，需要透過 [FNReomteCamera] 連線成功才能知道是否為相機，預設只會透過WiFi連線搜尋
+FNRemoteDiscovery可搜尋所有可嘗試連線的裝置，需要透過 [FNRemoteCamera](#FNRemoteCamera) 連線成功才能知道是否為相機，預設只會透過WiFi連線搜尋
 
 <a name="FNRemoteDiscovery-GeneralConstants"></a>
 ### 通用參數
@@ -1634,9 +1642,9 @@ mRemoteDiscovery.setConnectionProtocol(FNRemoteDiscovery.CONNECTION_PROTOCOL_WIF
 public void setScanPeriod(int scanPeriod);
 ```
 
-|   Param    |                                    Description                                     |   Unit   |
-| ---------- | ---------------------------------------------------------------------------------- | -------- |
-| scanPeriod | 指定timeout，預設為 [DEFAULT_MIN_SCAN_PERIOD](#FNRemoteDiscovery-GeneralConstants) | 毫秒(ms) |
+|   Param    |                                        Description                                        |   Unit   |
+| ---------- | ----------------------------------------------------------------------------------------- | -------- |
+| scanPeriod | 指定掃描循環間隔，最小值為 [DEFAULT_MIN_SCAN_PERIOD](#FNRemoteDiscovery-GeneralConstants) | 毫秒(ms) |
 
 **範例：**
 
@@ -1658,9 +1666,9 @@ mRemoteDiscovery.setScanPeriod(2000);
 public ArrayList<HashMap<String, String>> scanAllDevice(int scanTimeout);
 ```
 
-|   Param    |                                    Description                                     |   Unit   |
-| ---------- | ---------------------------------------------------------------------------------- | -------- |
-| scanPeriod | 指定timeout，預設為 [DEFAULT_MIN_SCAN_PERIOD](#FNRemoteDiscovery-GeneralConstants) | 毫秒(ms) |
+|    Param    |   Description    |   Unit   |
+| ----------- | ---------------- | -------- |
+| scanTimeout | 指定本次掃瞄時間 | 毫秒(ms) |
 
 **命令回傳 (ArrayList<HashMap<String, String\>\>)**
 
