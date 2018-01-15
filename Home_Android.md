@@ -124,6 +124,16 @@ public void setRemoteCameraListener(OnRemoteCameraListener listener);
 | -------- | -------------------------------------------------------- |
 | listener | 實例化 [OnRemoteCameraListener](#OnRemoteCameraListener) |
 
+**範例：**
+
+``` java
+OnRemoteCameraListener mRemoteCameraListener = new OnRemoteCameraListener() {
+    // ...
+});
+// 任意線程
+mRemoteCamera.setRemoteCameraListener(mRemoteCameraListener);
+```
+
 <a name="FNRemoteCamera-isCommandReady"></a>
 ## 2.3 - isCommandReady
 檢查命令是否已經回傳，可以立刻發送下一個命令

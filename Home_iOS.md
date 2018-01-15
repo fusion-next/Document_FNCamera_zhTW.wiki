@@ -94,6 +94,15 @@ dispatch_async(dispatch_get_global_queue(DISPATCH_QUEUE_PRIORITY_DEFAULT, 0), ^{
 | -------- | ------------------------------------------------ |
 | delegate | 實例化 [FNListenerDelegate](#FNListenerDelegate) |
 
+**範例：**
+
+``` objc
+// 實作 FNListenerDelegate
+
+// 任意線程
+[_remoteCamera setDelegate:self];
+```
+
 <a name="FNRemoteCamera-isCommandReady"></a>
 ## 2.3 - isCommandReady
 檢查命令是否已經回傳，可以立刻發送下一個命令
